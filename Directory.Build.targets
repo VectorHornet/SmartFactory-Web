@@ -1,9 +1,0 @@
-<Project>
-  <!-- OpenCvSharp's optional analyzer was compiled with Roslyn4.14; VS17.8 uses4.8.
-       Keep native/managed runtime versions fixed and all other compiler analyzers enabled. -->
-  <Target Name="ExcludeNewerOpenCvAnalyzerForVs2022" BeforeTargets="CoreCompile" Condition="'$(SmartFactoryRuntime)' != 'Net10'">
-    <ItemGroup>
-      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'OpenCvSharp.Analyzers'" />
-    </ItemGroup>
-  </Target>
-</Project>
