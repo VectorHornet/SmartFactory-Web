@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- VS2022 17.8 uses SDK8/C#12. The explicit Net10 build keeps the original runtime baseline available. -->
+    <SmartFactoryRuntime Condition="'$(SmartFactoryRuntime)' == ''">Net8</SmartFactoryRuntime>
+    <SmartFactoryTargetFramework Condition="'$(SmartFactoryRuntime)' == 'Net10'">net10.0</SmartFactoryTargetFramework>
+    <SmartFactoryTargetFramework Condition="'$(SmartFactoryTargetFramework)' == ''">net8.0</SmartFactoryTargetFramework>
+    <TargetFramework>$(SmartFactoryTargetFramework)</TargetFramework>
+    <NuGetLockFilePath Condition="'$(SmartFactoryRuntime)' == 'Net10'">$(MSBuildProjectDirectory)/packages.net10.lock.json</NuGetLockFilePath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/obj/**;**/bin/**</DefaultItemExcludes>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>
